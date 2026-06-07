@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Johnson Bello — IT Project Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --gold: #c9a84c;
+    --gold-light: #e8d5a0;
+    --deep: #1a1a2e;
+    --slate: #4a4a5a;
+    --rule: #c9a84c44;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 32px rgba(0,0,0,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--deep);
+    color: #fff;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c9a84c22 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #c9a84c18 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 48px;
+    border-bottom: 1px solid #ffffff14;
+    position: relative; z-index: 2;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--gold);
+  }
+
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #ffffffaa;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 48px 40px;
+    position: relative; z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.35s forwards;
+  }
+
+  .hero-name span { color: var(--gold); }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.2vw, 1.25rem);
+    font-weight: 300;
+    color: #ffffffcc;
+    max-width: 600px;
+    line-height: 1.65;
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.65s forwards;
+  }
+
+  .stat {
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #ffffff88;
+  }
+
+  .hero-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 48px;
+    border-top: 1px solid #ffffff14;
+    position: relative; z-index: 2;
+    flex-wrap: wrap; gap: 12px;
+  }
+
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff12;
+    border: 1px solid #ffffff22;
+    border-radius: 100px;
+    padding: 8px 18px;
+    font-size: 0.82rem;
+    color: #ffffffcc;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-pill:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--deep);
+  }
+  .contact-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .cta-btn {
+    background: var(--gold);
+    color: var(--deep);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .cta-btn:hover {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(201,168,76,0.35);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 80px 48px; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 48px;
+    color: var(--ink);
+  }
+
+  hr.rule {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 0 48px;
+  }
+
+  /* ── VALUE PROPS ── */
+  .value-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+  }
+
+  .value-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    border-left: 3px solid var(--gold);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .value-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+  }
+
+  .value-icon {
+    width: 40px; height: 40px;
+    background: var(--gold-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+    font-size: 1.3rem;
+  }
+
+  .value-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .value-card p {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--slate);
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-section { background: var(--deep); color: #fff; }
+  .exp-section .section-title { color: #fff; }
+
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .exp-item {
+    padding-left: 36px;
+    padding-bottom: 52px;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -4px; top: 8px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 2px solid var(--deep);
+  }
+  .exp-item:last-child { padding-bottom: 0; }
+
+  .exp-meta {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .exp-company {
+    font-size: 0.88rem;
+    color: #ffffffaa;
+    margin-bottom: 16px;
+  }
+
+  .exp-scope {
+    font-size: 0.8rem;
+    color: #ffffff66;
+    font-style: italic;
+    margin-bottom: 16px;
+    padding: 10px 14px;
+    background: #ffffff08;
+    border-radius: 4px;
+    border-left: 2px solid var(--gold);
+  }
+
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: #ffffffcc;
+    line-height: 1.6;
+    padding-left: 16px;
+    position: relative;
+  }
+  .exp-bullets li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--gold);
+    font-size: 0.7rem;
+    top: 2px;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .project-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.12);
+  }
+
+  .project-header {
+    background: var(--deep);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .project-sector {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .project-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .project-body { padding: 24px; }
+  .project-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .project-desc {
+    font-size: 0.83rem;
+    color: var(--slate);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .project-tag {
+    display: inline-block;
+    background: var(--gold-light);
+    color: #7a6020;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    margin: 2px 3px 2px 0;
+  }
+
+  /* ── SKILLS ── */
+  .skills-section { background: #f9f5ee; }
+
+  .skills-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 32px;
+  }
+
+  .skill-group h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    font-size: 0.85rem;
+    border-bottom: 1px solid #e8e0d0;
+  }
+  .skill-item:last-child { border-bottom: none; }
+
+  .skill-bar {
+    width: 90px; height: 4px;
+    background: #e0d8cc;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .skill-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold), #a07820);
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+
+  /* ── INDUSTRY TAGS ── */
+  .industry-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--card-bg);
+    border: 1px solid var(--gold-light);
+    border-radius: 6px;
+    padding: 10px 16px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .industry-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  }
+
+  /* ── CERTS ── */
+  .certs-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .cert-badge {
+    background: var(--card-bg);
+    border: 1px solid var(--gold-light);
+    border-radius: 6px;
+    padding: 14px 20px;
+    display: flex; flex-direction: column; gap: 4px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+    min-width: 200px;
+  }
+  .cert-badge:hover { transform: translateY(-2px); }
+  .cert-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .cert-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+  .cert-status {
+    font-size: 0.7rem;
+    color: var(--slate);
+    font-style: italic;
+  }
+
+  /* ── HIRE ME ── */
+  .hire-section {
+    background: var(--gold);
+    text-align: center;
+    padding: 80px 48px;
+  }
+  .hire-section .section-label { color: #7a6020; }
+  .hire-section .section-title {
+    color: var(--deep);
+    margin-bottom: 16px;
+  }
+  .hire-section p {
+    max-width: 560px;
+    margin: 0 auto 36px;
+    color: #4a3800;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .hire-btn {
+    display: inline-block;
+    background: var(--deep);
+    color: #fff;
+    padding: 16px 40px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .hire-btn:hover {
+    background: #fff;
+    color: var(--deep);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: #ffffff55;
+    text-align: center;
+    padding: 28px 48px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 640px) {
+    nav, section, .hero-body, .hero-footer { padding-left: 20px; padding-right: 20px; }
+    hr.rule { margin-left: 20px; margin-right: 20px; }
+    .nav-links { display: none; }
+    .hero-stats { gap: 24px; }
+    .hire-section { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <nav>
+    <div class="nav-brand">JB Portfolio</div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#hire">Hire Me</a>
+    </div>
+  </nav>
+
+  <div class="hero-body">
+    <p class="hero-eyebrow">Senior IT Project Manager · Lagos, Nigeria</p>
+    <h1 class="hero-name">Johnson<br><span>Bello</span><br><span style="font-size:0.55em; color:#ffffff99; font-weight:400;">MBA</span></h1>
+    <p class="hero-tagline">13+ years of professional experience, with 8+ years leading enterprise technology programmes — delivering measurable results on time, within budget, and built to last.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">$50M+</span><span class="stat-label">Portfolio Managed</span></div>
+      <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Projects Delivered</span></div>
+      <div class="stat"><span class="stat-num">35%</span><span class="stat-label">Delivery Improvement</span></div>
+      <div class="stat"><span class="stat-num">8+</span><span class="stat-label">Years in IT Delivery</span></div>
+      <div class="stat"><span class="stat-num">13+</span><span class="stat-label">Years Professional</span></div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <a class="contact-pill" href="mailto:Bello_idowujohnson@yahoo.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        Bello_idowujohnson@yahoo.com
+      </a>
+      <a class="contact-pill" href="tel:+2348166622165">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.22 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        +234 816 662 2165
+      </a>
+      <a class="contact-pill" href="https://linkedin.com/in/johnson-bello" target="_blank">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </div>
+    <a class="cta-btn" href="mailto:Bello_idowujohnson@yahoo.com">Hire Me →</a>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <p class="section-label reveal">What I Deliver</p>
+  <h2 class="section-title reveal">Services & Specialisations</h2>
+  <div class="value-grid">
+    <div class="value-card reveal">
+      <div class="value-icon">🏗️</div>
+      <h3>Enterprise IT Project Management</h3>
+      <p>End-to-end delivery of complex, multi-vendor technology programmes using PMBOK, Agile, and Hybrid frameworks — from initiation through close-out across all major sectors.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🛡️</div>
+      <h3>Cybersecurity Programme Delivery</h3>
+      <p>DLP, PAM, Web Proxy, DDoS protection, and zero-trust security initiatives delivered on time across regulated banking, government, and enterprise environments.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🔧</div>
+      <h3>IT Infrastructure Modernisation</h3>
+      <p>Hyperconverged infrastructure, data centre upgrades, network rollouts, and digital system overhauls — achieving >99.9% uptime and measurable scalability gains.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">📡</div>
+      <h3>Networking & Telecoms Infrastructure</h3>
+      <p>Programme management for large-scale telecoms and networking deployments — coordinating OEMs, field engineers, and enterprise clients across complex multi-site rollouts.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🗄️</div>
+      <h3>Data Centre & Storage Projects</h3>
+      <p>End-to-end delivery of data centre builds, migrations, and storage infrastructure projects — ensuring business continuity, minimal downtime, and on-budget execution.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🔐</div>
+      <h3>Cisco ISE & Network Access Control</h3>
+      <p>Delivery of multiple Cisco Identity Services Engine (ISE) deployments — managing network access control, policy enforcement, and secure authentication across enterprise and regulated environments.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">💻</div>
+      <h3>Application Development Projects</h3>
+      <p>Project management for custom application development initiatives — coordinating development teams, managing release cycles, stakeholder requirements, UAT, and go-live across enterprise clients.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🤖</div>
+      <h3>AI Governance & Responsible AI</h3>
+      <p>Advisory and governance support for organisations adopting AI — covering policy frameworks, ethical deployment, risk management, regulatory compliance, and responsible AI integration into business operations.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">📊</div>
+      <h3>Service Delivery Management</h3>
+      <p>SLA governance, KPI reporting, vendor oversight, and continuous improvement frameworks — driving 35%+ faster delivery and 20% cost reduction across enterprise accounts.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🔄</div>
+      <h3>Digital Transformation</h3>
+      <p>Driving organisational change through technology — Agile product delivery, process automation, and enterprise-wide systems integration across diverse industry verticals.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🤝</div>
+      <h3>Stakeholder & Vendor Governance</h3>
+      <p>Executive-level communication, OEM partner management, and cross-functional team leadership (30+ members) from C-suite to technical delivery teams.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">🏥</div>
+      <h3>Regulated Industry Delivery</h3>
+      <p>Technology programme delivery in highly regulated sectors — banking, healthcare, pharma, insurance, and government — with strong compliance, audit-readiness, and risk management discipline.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">📋</div>
+      <h3>PMO Setup & Process Standardisation</h3>
+      <p>Establishing project management offices, delivery frameworks, and governance standards — bringing consistency, visibility, and control to organisations scaling their technology delivery capability.</p>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon">💡</div>
+      <h3>IT Strategy & Advisory</h3>
+      <p>Translating business objectives into actionable technology roadmaps — supporting CIOs, CTOs, and boards with delivery planning, vendor selection, and investment prioritisation.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ EXPERIENCE ══ -->
+<section id="experience" class="exp-section">
+  <p class="section-label reveal">Technology Delivery</p>
+  <h2 class="section-title reveal">IT Project & Delivery Experience</h2>
+  <p class="reveal" style="color:#ffffffaa; font-size:0.9rem; margin-bottom:40px; max-width:600px;">Core career track — enterprise technology, infrastructure, and cybersecurity programme delivery.</p>
+  <div class="exp-timeline">
+
+    <div class="exp-item reveal">
+      <p class="exp-meta">Jan 2024 – Present</p>
+      <p class="exp-role">Project & Service Delivery Manager</p>
+      <p class="exp-company">ARIT of Africa · Lagos, Nigeria</p>
+      <p class="exp-scope">$5M–$10M annual portfolio · 20+ enterprise clients · 5 direct reports · 15+ cross-functional members · 20+ active vendor relationships</p>
+      <ul class="exp-bullets">
+        <li>Improved service delivery timelines by <strong>35%</strong> through process optimisation and execution discipline</li>
+        <li>Reduced operational costs by <strong>20%</strong> through better resource planning and workflow efficiency</li>
+        <li>Strengthened SLA compliance and response performance by <strong>15–20%</strong></li>
+        <li>Improved system uptime by <strong>30%</strong> through proactive monitoring and automation</li>
+        <li>Delivered multiple enterprise projects on schedule and within budget across multi-vendor environments</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <p class="exp-meta">Oct 2018 – Dec 2023</p>
+      <p class="exp-role">Project & Delivery Manager</p>
+      <p class="exp-company">Lumenave Intl Limited · Lagos, Nigeria</p>
+      <p class="exp-scope">30+ projects · $50M+ portfolio value · 25–30 engineers · 15+ enterprise clients</p>
+      <ul class="exp-bullets">
+        <li>Delivered multi-million-dollar cybersecurity programmes, reducing client risk exposure by <strong>40%</strong></li>
+        <li>Maintained consistent on-time, on-budget delivery across complex multi-stakeholder engagements</li>
+        <li>Standardised delivery processes, improving execution consistency across multiple simultaneous projects</li>
+        <li>Built strong stakeholder relationships, driving repeat business and long-term client retention</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Earlier Career -->
+  <div style="margin-top: 60px; padding-top: 48px; border-top: 1px solid #ffffff14;">
+    <p class="section-label reveal" style="margin-bottom:6px;">Earlier Career</p>
+    <h3 class="reveal" style="font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:600; color:#ffffffcc; margin-bottom:32px;">Prior to Technology Delivery</h3>
+    <div class="exp-timeline">
+
+      <div class="exp-item reveal">
+        <p class="exp-meta">Aug 2017 – Sep 2018</p>
+        <p class="exp-role" style="font-size:1.05rem;">Business Development Executive</p>
+        <p class="exp-company">Seamfix · Lagos, Nigeria</p>
+        <ul class="exp-bullets">
+          <li>Contributed to <strong>20%</strong> revenue growth across enterprise and public sector accounts</li>
+          <li>Supported delivery of identity and biometric solutions; bridged client and technical delivery teams</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <p class="exp-meta">Oct 2015 – Jul 2017</p>
+        <p class="exp-role" style="font-size:1.05rem;">Service Account Executive</p>
+        <p class="exp-company">HP Service Centre · Lagos, Nigeria</p>
+        <ul class="exp-bullets">
+          <li>Managed ₦300M+ ($700K) service portfolio with full SLA accountability</li>
+          <li>Led escalation management and service performance reporting</li>
+        </ul>
+      </div>
+
+      <div class="exp-item reveal">
+        <p class="exp-meta">May 2013 – Sep 2015</p>
+        <p class="exp-role" style="font-size:1.05rem;">Experiential Project Executive</p>
+        <p class="exp-company">EXP Marketing · Lagos, Nigeria</p>
+        <ul class="exp-bullets">
+          <li>Coordinated and delivered brand activation and experiential marketing projects for multinational clients</li>
+          <li>Ensured timely, budget-compliant outcomes across multiple concurrent campaigns</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="rule" style="margin:0; background:var(--deep); border-color:#ffffff14;">
+
+<!-- ══ PROJECTS ══ -->
+<section id="projects">
+  <p class="section-label reveal">Featured Work</p>
+  <h2 class="section-title reveal">Selected Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Banking</span>
+        <span class="project-value">$4M</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">Enterprise Web Proxy — Tier-1 Bank</h3>
+        <p class="project-desc">Implemented enterprise web security platform improving monitoring and threat detection across a leading Nigerian bank.</p>
+        <span class="project-tag">Web Security</span>
+        <span class="project-tag">Banking</span>
+        <span class="project-tag">Symantec</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Banking</span>
+        <span class="project-value">$3M</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">Symantec DLP — Tier-1 Bank</h3>
+        <p class="project-desc">Enterprise data loss prevention delivery improving compliance posture and reducing data risk exposure by 40%.</p>
+        <span class="project-tag">DLP</span>
+        <span class="project-tag">Compliance</span>
+        <span class="project-tag">Banking</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Oil & Gas</span>
+        <span class="project-value">$1.8M</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">IT Infrastructure & Digital Systems Modernisation</h3>
+        <p class="project-desc">Rapid end-to-end infrastructure modernisation delivered within 3 months — all systems on time and within budget.</p>
+        <span class="project-tag">Infrastructure</span>
+        <span class="project-tag">Modernisation</span>
+        <span class="project-tag">Waterfall</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Telecoms</span>
+        <span class="project-value">$1M+</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">Device Lifecycle Management Application</h3>
+        <p class="project-desc">Agile product delivery managing 8+ person team; achieved a 25% reduction in operational inefficiencies for Tier-1 telco.</p>
+        <span class="project-tag">Agile</span>
+        <span class="project-tag">Product Delivery</span>
+        <span class="project-tag">Telecoms</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Government</span>
+        <span class="project-value">$571K</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">Huawei HCI Infrastructure Deployment — Pension Regulatory Body</h3>
+        <p class="project-desc">Hyperconverged infrastructure modernisation achieving >99.9% uptime and improved scalability for a national regulatory body.</p>
+        <span class="project-tag">HCI</span>
+        <span class="project-tag">Huawei</span>
+        <span class="project-tag">Gov</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Government</span>
+        <span class="project-value">$214K</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">DDoS Protection Implementation — Tax Regulatory Body</h3>
+        <p class="project-desc">Cybersecurity solution delivered with zero service downtime, enhancing resilience for a national tax authority.</p>
+        <span class="project-tag">Cybersecurity</span>
+        <span class="project-tag">DDoS</span>
+        <span class="project-tag">Gov</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Banking</span>
+        <span class="project-value">$300K</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">CyberArk PAM — Tier-2 Bank</h3>
+        <p class="project-desc">Privileged access management solution strengthening identity security and access governance across a tier-2 banking institution.</p>
+        <span class="project-tag">PAM</span>
+        <span class="project-tag">Identity Security</span>
+        <span class="project-tag">Banking</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Multiple Sectors</span>
+        <span class="project-value">Several Projects</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">SolarWinds Network Monitoring Implementations</h3>
+        <p class="project-desc">Multiple enterprise SolarWinds deployments across banking, telecoms, and corporate clients — delivering full network visibility, performance monitoring, and proactive alerting.</p>
+        <span class="project-tag">SolarWinds</span>
+        <span class="project-tag">Network Monitoring</span>
+        <span class="project-tag">Infrastructure</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Multiple Sectors</span>
+        <span class="project-value">Several Projects</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">Endpoint Protection Implementations</h3>
+        <p class="project-desc">Enterprise endpoint security deployments protecting client environments against malware, ransomware, and advanced threats — ensuring policy compliance and endpoint visibility across large user bases.</p>
+        <span class="project-tag">Endpoint Security</span>
+        <span class="project-tag">Cybersecurity</span>
+        <span class="project-tag">Enterprise</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-header">
+        <span class="project-sector">Multiple Sectors</span>
+        <span class="project-value">Several Projects</span>
+      </div>
+      <div class="project-body">
+        <h3 class="project-name">Enterprise Backup Implementations</h3>
+        <p class="project-desc">End-to-end delivery of enterprise backup and data protection solutions — ensuring business continuity, disaster recovery readiness, and data integrity across mission-critical environments.</p>
+        <span class="project-tag">Backup & Recovery</span>
+        <span class="project-tag">Business Continuity</span>
+        <span class="project-tag">Data Protection</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ══ SKILLS ══ -->
+<section class="skills-section">
+  <p class="section-label reveal">Expertise</p>
+  <h2 class="section-title reveal">Core Skills & Competencies</h2>
+
+  <!-- Row 1: Delivery & Leadership -->
+  <div class="skills-cols" style="margin-bottom:32px;">
+    <div class="skill-group reveal">
+      <h3>Project & Programme Delivery</h3>
+      <div class="skill-item"><span>PMBOK / Waterfall</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span>Agile / Scrum</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span>Hybrid Delivery</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span>RAID & Risk Management</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span>Budget & Cost Control</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span>Programme Governance & Reporting</span><div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div>
+      <div class="skill-item"><span>Change Management</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Benefits Realisation</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Leadership & Governance</h3>
+      <div class="skill-item"><span>Executive Stakeholder Management</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span>Vendor & OEM Governance</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span>SLA & KPI Performance Management</span><div class="skill-bar"><div class="skill-fill" style="width:93%"></div></div></div>
+      <div class="skill-item"><span>Cross-Functional Team Leadership (30+)</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span>Six Sigma Process Improvement</span><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><span>Escalation & Issue Resolution</span><div class="skill-bar"><div class="skill-fill" style="width:95%"></div></div></div>
+      <div class="skill-item"><span>Multi-Vendor Coordination</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span>Business Case & Proposal Development</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Row 2: Technology Domains -->
+  <div class="skills-cols" style="margin-bottom:32px;">
+    <div class="skill-group reveal">
+      <h3>Technology Domains</h3>
+      <div class="skill-item"><span>Cybersecurity Programme Delivery</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span>IT Infrastructure & Modernisation</span><div class="skill-bar"><div class="skill-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span>Networking & Telecoms Infrastructure</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Data Centres & Storage</span><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
+      <div class="skill-item"><span>Hyperconverged Infrastructure (HCI)</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Application Development Projects</span><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
+      <div class="skill-item"><span>Systems Integration</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Digital Transformation</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Security & Compliance</h3>
+      <div class="skill-item"><span>Data Loss Prevention (DLP)</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Privileged Access Management (PAM)</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Cisco ISE & Network Access Control</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Web Proxy & Threat Detection</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>DDoS Protection & Resilience</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Regulatory Compliance Delivery</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>IT Service Management (ITSM)</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Business Continuity Planning</span><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><span>Disaster Recovery Management</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Row 3: AI Governance -->
+  <div class="skills-cols" style="margin-bottom:32px;">
+    <div class="skill-group reveal">
+      <h3>AI Governance & Emerging Tech</h3>
+      <div class="skill-item"><span>AI Governance Frameworks</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Responsible AI & Ethics</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>AI Risk Management</span><div class="skill-bar"><div class="skill-fill" style="width:83%"></div></div></div>
+      <div class="skill-item"><span>AI Policy & Regulatory Compliance</span><div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div></div>
+      <div class="skill-item"><span>Organisational AI Adoption</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><span>AI Integration into Business Operations</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+  </div>
+
+  <!-- Industry Coverage -->
+  <div class="reveal" style="margin-bottom: 48px;">
+    <h3 style="font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; margin-bottom:20px; padding-bottom:8px; border-bottom:1px solid var(--rule);">Industries Served</h3>
+    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+      <span class="industry-tag">🏦 Banking & Financial Services</span>
+      <span class="industry-tag">📡 Telecommunications</span>
+      <span class="industry-tag">🛢️ Oil & Gas</span>
+      <span class="industry-tag">🏛️ Government & Public Sector</span>
+      <span class="industry-tag">🏭 Manufacturing & FMCG</span>
+      <span class="industry-tag">🏥 Healthcare & Pharma</span>
+      <span class="industry-tag">💼 Insurance & Fintech</span>
+      <span class="industry-tag">🎓 Education & NGO</span>
+    </div>
+  </div>
+
+  <br><br>
+  <p class="section-label reveal">Credentials</p>
+  <h2 class="section-title reveal" style="font-size:1.6rem;">Certifications & Education</h2>
+  <div class="certs-list">
+    <div class="cert-badge reveal">
+      <span class="cert-name">Cisco Customer Success Manager</span>
+      <span class="cert-year">2024</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">Google Project Management</span>
+      <span class="cert-year">2023</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">Six Sigma Yellow Belt</span>
+      <span class="cert-year">2025</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">PMP (PMI)</span>
+      <span class="cert-year">In Progress</span>
+      <span class="cert-status">Expected Q3 2026</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">Six Sigma Black Belt</span>
+      <span class="cert-year">In Progress</span>
+      <span class="cert-status">Expected Q4 2026</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">Agile Scrum</span>
+      <span class="cert-year">In Progress</span>
+      <span class="cert-status">Expected Q3 2026</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">MBA — University of Lagos</span>
+      <span class="cert-year">2023 – 2025</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">Management Essentials — Harvard Business School</span>
+      <span class="cert-year">Executive</span>
+    </div>
+    <div class="cert-badge reveal">
+      <span class="cert-name">Stepping Up to Management — Lagos Business School</span>
+      <span class="cert-year">Executive</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HIRE ══ -->
+<section id="hire" class="hire-section">
+  <p class="section-label">Let's Work Together</p>
+  <h2 class="section-title">Ready to Deliver Results<br>for Your Organisation</h2>
+  <p>Whether you need a seasoned project manager to steer a critical IT programme, a service delivery expert to tighten your operations, or a trusted partner for your next digital transformation — let's talk.</p>
+  <button class="hire-btn" onclick="toggleContact()" id="contactBtn">Get in Touch →</button>
+
+  <div id="contactReveal" style="display:none; margin-top:36px; animation: fadeUp 0.4s forwards;">
+    <div style="display:inline-flex; flex-direction:column; gap:16px; background:var(--deep); border-radius:10px; padding:28px 36px; text-align:left; box-shadow:0 12px 40px rgba(0,0,0,0.25);">
+      <p style="font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; color:var(--gold); text-transform:uppercase; margin-bottom:4px;">Contact Details</p>
+      <a href="tel:+2348166622165" style="display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font-size:1rem; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#fff'">
+        <span style="width:36px; height:36px; background:#ffffff14; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.22 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </span>
+        +234 816 662 2165
+      </a>
+      <a href="mailto:Bello_idowujohnson@yahoo.com" style="display:flex; align-items:center; gap:12px; color:#fff; text-decoration:none; font-size:1rem; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='#c9a84c'" onmouseout="this.style.color='#fff'">
+        <span style="width:36px; height:36px; background:#ffffff14; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        </span>
+        Bello_idowujohnson@yahoo.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <p>© 2025 Johnson Bello · <a href="mailto:Bello_idowujohnson@yahoo.com">Bello_idowujohnson@yahoo.com</a> · Lagos, Nigeria</p>
+</footer>
+
+<script>
+  // Contact toggle
+  function toggleContact() {
+    const reveal = document.getElementById('contactReveal');
+    const btn = document.getElementById('contactBtn');
+    if (reveal.style.display === 'none') {
+      reveal.style.display = 'block';
+      btn.textContent = 'Close ✕';
+    } else {
+      reveal.style.display = 'none';
+      btn.textContent = 'Get in Touch →';
+    }
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
